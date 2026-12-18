@@ -23,7 +23,7 @@ export function HeroPanel({ areas }: { areas: { title: string; text: string }[] 
   return (
     <div
       data-reveal
-      data-reveal-delay="0.9"
+      data-reveal-delay="0.5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

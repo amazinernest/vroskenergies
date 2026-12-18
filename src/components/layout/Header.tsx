@@ -96,10 +96,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact-us/" className={buttonClass("outline", "hidden sm:inline-flex")}>
-            <span>Contact Us</span>
-            <ArrowSwap size={16} />
-          </Link>
+          <span className="hidden sm:block">
+            <Link href="/contact-us/" className={buttonClass("outline")}>
+              <span>Contact Us</span>
+              <ArrowSwap size={16} />
+            </Link>
+          </span>
           <MobileMenu />
         </div>
       </div>

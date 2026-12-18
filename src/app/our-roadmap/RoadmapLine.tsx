@@ -1,26 +1,34 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /** Vertical line that fills with brand green as the reader scrolls through the roadmap. */
 export function RoadmapLine() {
   const fill = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    if (!fill.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (fill.current) fill.current.style.transform = "scaleY(1)";
+    const el = fill.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (el) el.style.transform = "scaleY(1)";
       return;
     }
-    const tween = gsap.fromTo(
-      fill.current,
-      { scaleY: 0 },
-      { scaleY: 1, ease: "none", scrollTrigger: { trigger: fill.current.parentElement, start: "top 70%", end: "bottom 60%", scrub: 0.4 } },
-    );
+    let kill: (() => void) | undefined;
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const tween = gsap.fromTo(
+        el,
+        { scaleY: 0 },
+        { scaleY: 1, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top 70%", end: "bottom 60%", scrub: 0.4 } },
+      );
+      kill = () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    });
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      cancelled = true;
+      kill?.();
     };
   }, []);
   return (

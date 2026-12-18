@@ -2,10 +2,20 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { gsap as GSAP } from "gsap";
+import type { ScrollTrigger as ST } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+// GSAP is loaded after first paint so it never delays the initial render.
+let gsap: typeof GSAP;
+let ScrollTrigger: typeof ST;
+async function loadGsap() {
+  if (!gsap) {
+    const [g, s] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+    gsap = g.gsap;
+    ScrollTrigger = s.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+  }
+}
 
 /**
  * One coherent motion layer for the whole site, driven by data attributes so pages stay server-rendered:
@@ -34,12 +44,37 @@ export function MotionProvider() {
     }
     root.classList.add("js-motion");
 
-    const ctx = gsap.context(() => {
+    // Reveals: one IntersectionObserver + CSS transitions (cheap, no per-element scroll listeners).
+    const groupIndex = new Map<Element, number>();
+    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((g) =>
+      g.querySelectorAll("[data-reveal]").forEach((el, i) => groupIndex.set(el, i)),
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
+        entering.forEach((el, i) => {
+          const base = Number(el.dataset.revealDelay ?? 0);
+          const stagger = groupIndex.has(el) ? i * 0.09 : 0;
+          el.style.setProperty("--reveal-delay", `${base + stagger}s`);
+          el.dataset.revealed = "";
+          io.unobserve(el);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])").forEach((el) => io.observe(el));
+
+    let ctx: gsap.Context | undefined;
+    let cancelled = false;
+    let t: number | undefined;
+    const refresh = () => ScrollTrigger?.refresh();
+    loadGsap().then(() => {
+      if (cancelled) return;
+      ctx = gsap.context(() => {
       // Split headlines into masked words
       document.querySelectorAll<HTMLElement>("[data-split]:not([data-split-done])").forEach((el) => {
         el.dataset.splitDone = "1";
-        const label = el.textContent ?? "";
-        el.setAttribute("aria-label", label.replace(/\s+/g, " ").trim());
+        const label = (el.textContent ?? "").replace(/\s+/g, " ").trim();
         const walk = (node: Node): Node[] => {
           if (node.nodeType === Node.TEXT_NODE) {
             return (node.textContent ?? "").split(/(\s+)/).filter(Boolean).map((part) => {
@@ -63,7 +98,7 @@ export function MotionProvider() {
           return [];
         };
         const parts = Array.from(el.childNodes).flatMap(walk);
-        el.replaceChildren(...parts);
+        el.replaceChildren(srOnly(label), ...parts);
         const words = el.querySelectorAll("[data-word]");
         const immediate = el.dataset.split === "immediate";
         gsap.fromTo(
@@ -80,39 +115,22 @@ export function MotionProvider() {
         );
       });
 
-      // Reveal groups and single elements
-      const revealed = new Set<Element>();
-      document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
-        const items = Array.from(group.querySelectorAll<HTMLElement>(":scope [data-reveal]"));
-        items.forEach((i) => revealed.add(i));
-        if (!items.length) return;
-        ScrollTrigger.batch(items, {
-          start: "top 90%",
-          once: true,
-          onEnter: (batch) => animateIn(batch as HTMLElement[], 0.09),
-        });
-      });
-      document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-        if (revealed.has(el)) return;
-        ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => animateIn([el], 0) });
-      });
-
       // Scroll-scrubbed statement
       document.querySelectorAll<HTMLElement>("[data-scrub-words]:not([data-scrub-done])").forEach((el) => {
         el.dataset.scrubDone = "1";
         const text = el.textContent ?? "";
-        el.setAttribute("aria-label", text);
         el.replaceChildren(
+          srOnly(text),
           ...text.split(/(\s+)/).map((p) => {
             if (/^\s+$/.test(p)) return document.createTextNode(p);
             const s = document.createElement("span");
             s.textContent = p;
             s.setAttribute("aria-hidden", "true");
-            s.style.opacity = "0.22";
+            s.style.opacity = "0.5";
             return s;
           }),
         );
-        gsap.to(el.querySelectorAll("span"), {
+        gsap.to(el.querySelectorAll("span[aria-hidden]"), {
           opacity: 1,
           stagger: 0.06,
           ease: "none",
@@ -143,57 +161,28 @@ export function MotionProvider() {
           onUpdate: () => (el.textContent = format(obj.v, el)),
         });
       });
+      });
+      window.addEventListener("load", refresh);
+      t = window.setTimeout(refresh, 600);
     });
 
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const t = window.setTimeout(refresh, 600);
     return () => {
+      cancelled = true;
+      io.disconnect();
       window.removeEventListener("load", refresh);
       window.clearTimeout(t);
-      ctx.revert();
+      ctx?.revert();
     };
   }, [pathname]);
 
   return null;
 }
 
-function animateIn(els: HTMLElement[], stagger: number) {
-  // Once revealed, an element is marked so the CSS "hidden" state no longer applies, then its inline styles are cleared.
-  const done = (el: HTMLElement) => {
-    el.dataset.revealed = "";
-    el.style.removeProperty("opacity");
-    el.style.removeProperty("transform");
-    el.style.removeProperty("translate");
-    el.style.removeProperty("clip-path");
-  };
-  const masks = els.filter((e) => e.dataset.reveal === "mask");
-  const rest = els.filter((e) => e.dataset.reveal !== "mask");
-  if (rest.length)
-    gsap.fromTo(
-      rest,
-      { opacity: 0, y: rest[0].dataset.reveal === "fade" ? 0 : 28 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "expo.out",
-        stagger: { each: stagger, onComplete(this: gsap.core.Tween) { done(this.targets()[0] as HTMLElement); } },
-        delay: Number(rest[0].dataset.revealDelay ?? 0),
-      },
-    );
-  if (masks.length)
-    gsap.fromTo(
-      masks,
-      { clipPath: "inset(0% 0% 100% 0% round 12px)" },
-      {
-        clipPath: "inset(0% 0% 0% 0% round 12px)",
-        duration: 1.3,
-        ease: "expo.inOut",
-        stagger: { each: stagger, onComplete(this: gsap.core.Tween) { done(this.targets()[0] as HTMLElement); } },
-        delay: Number(masks[0].dataset.revealDelay ?? 0),
-      },
-    );
+function srOnly(text: string) {
+  const s = document.createElement("span");
+  s.className = "sr-only";
+  s.textContent = text;
+  return s;
 }
 
 function format(v: number, el: HTMLElement) {

@@ -73,7 +73,7 @@ export default function BusinessPage() {
               <span className="relative t-h3">{a.title}</span>
               <span className="relative mt-3 max-w-[44ch] text-[15px] leading-[1.55] text-white/80">{a.summary}</span>
               <span className="relative mt-6 inline-flex items-center gap-2 text-[15px] text-brand-green">
-                Learn more <ArrowSwap size={16} />
+                Learn more<span className="sr-only"> about {a.title}</span> <ArrowSwap size={16} />
               </span>
             </Link>
           ))}

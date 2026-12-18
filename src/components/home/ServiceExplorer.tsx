@@ -129,7 +129,7 @@ export function ServiceExplorer({ groups }: { groups: ServiceGroup[] }) {
                   </div>
                   <p className="text-[16px] leading-[1.6] text-white/75">{grp.summary}</p>
                   <Link href={`/our-products-services/${grp.slug}/`} tabIndex={open ? 0 : -1} className={buttonClass("light", "mt-5 mb-6")}>
-                    <span>Learn more</span>
+                    <span>Explore {tabLabel[grp.slug] ?? grp.short}</span>
                     <ArrowSwap size={16} />
                   </Link>
                 </div>

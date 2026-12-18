@@ -37,7 +37,7 @@ export function Hero() {
               <br />
               Energy Future.
             </h1>
-            <div data-reveal data-reveal-delay="0.55" className="mt-8 flex flex-wrap gap-3 lg:mt-10">
+            <div data-reveal data-reveal-delay="0.35" className="mt-8 flex flex-wrap gap-3 lg:mt-10">
               <Button href="/our-business/" variant="light">
                 Explore Our Business
               </Button>
@@ -50,8 +50,6 @@ export function Hero() {
           <div className="flex flex-1 flex-col justify-end gap-8 pt-14 lg:flex-row lg:items-end lg:justify-between">
             <HeroPanel areas={businessAreas} />
             <p
-              data-reveal
-              data-reveal-delay="0.75"
               className="max-w-[400px] text-[17px] leading-[1.5] tracking-[-0.01em] text-white/85 lg:mb-[clamp(0px,14vh,170px)] lg:text-lg"
             >
               We deliver reliable and innovative energy solutions across the oil and gas value chain, supporting businesses and communities throughout Africa.

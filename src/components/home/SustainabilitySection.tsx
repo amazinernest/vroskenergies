@@ -57,7 +57,7 @@ export function SustainabilityRows({ areas }: { areas: SustainabilityArea[] }) {
                     {isOpen ? "Hide commitments" : "Our commitments"}
                   </button>
                   <Link href={`/${a.slug}/`} className="group/l inline-flex items-center gap-2 text-[15px] text-green-deep">
-                    <span className="underline-offset-4 group-hover/l:underline">Read more</span>
+                    <span className="underline-offset-4 group-hover/l:underline">Read more<span className="sr-only"> about {a.title}</span></span>
                     <ArrowSwap size={16} />
                   </Link>
                 </div>
