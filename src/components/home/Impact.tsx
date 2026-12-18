@@ -30,7 +30,7 @@ export function Impact() {
             <Label>Our operations</Label>
           </div>
           <div className="lg:col-span-7">
-            <h2 id="impact-title" data-split className="t-h2 max-w-[17ch] text-ink">
+            <h2 id="impact-title" data-split className="t-h2 max-w-[20ch] text-ink">
               Delivering energy with precision and purpose.
             </h2>
             <p data-reveal className="t-lead mt-8 max-w-[56ch] text-slate">

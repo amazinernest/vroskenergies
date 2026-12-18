@@ -1,103 +1,71 @@
-# Vrosk Energies — Modern Website Redesign & Infrastructure
+# Vrosk Energies — website
 
-[![Astro](https://img.shields.io/badge/Astro-5.0-BC52EE.svg?style=flat&logo=astro&logoColor=white)](https://astro.build)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6.svg?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Design](https://img.shields.io/badge/Design_Language-Outgriid-4DFFB0.svg?style=flat)](https://outgriid.webflow.io/)
+Corporate website for **Vrosk Energies** (Lagos, Nigeria), rebuilt in December 2026 with a premium, cinematic design system modelled on the composition, typography and motion of the Devora Home V1 reference, adapted to the Vrosk brand.
 
-A complete, high-performance corporate redesign of the **[Vrosk Energies](https://vroskenergies.com/)** corporate website, meticulously engineered using **Astro**, **TypeScript**, and **Custom CSS3**, styled with the editorial luxury and clean grid architecture inspired by the **Outgriid** design reference.
+- **Framework:** Next.js 15 (App Router) · React 19 · TypeScript
+- **Styling:** Tailwind CSS v4 with design tokens in `src/app/globals.css`
+- **Motion:** GSAP + ScrollTrigger (one motion layer: `src/components/motion/MotionProvider.tsx`), reduced-motion aware
+- **Type:** Onest (variable, self-hosted)
+- **Content:** company copy in `src/content/*`; News & Insights read from the existing **WordPress** CMS (headless) with a bundled fallback
+- **Forms:** server-side API routes with validation, honeypot, timing check, rate limit, optional Cloudflare Turnstile, email via **Resend**
+- **Hosting:** Vercel (project `vroskenergies`)
 
----
-
-## ⚡ Overview & Strategic Positioning
-
-**Vrosk Energies Limited** is an integrated Pan-African energy enterprise providing physical petroleum commodities trading, downstream storage logistics, clean gas commercialization (LPG, CNG, LNG), and capital market risk structuring across West Africa and international markets.
-
-### Key Highlights
-- **Authentic Brand & Content Audit**: Preserved 100% of the company's real content, executive profiles, office directory, and business lines.
-- **Outgriid Visual Aesthetics**: Editorial serif headings (`Lora`), modern geometric body (`Geist`), and high-tech monospace labels (`Geist Mono`) paired with luminous mint (`#4dffb0`) and obsidian dark card surfaces (`#161515`).
-- **Full Route Coverage**: Complete implementation of all 20 corporate pages, articles, and partner profiles.
-- **Micro-Interactions**: Dynamic number counter animations, interactive executive team profile modals, sticky frosted-glass navigation, and responsive mobile navigation drawers.
-
----
-
-## 🛠️ Technology Stack
-
-- **Framework**: [Astro 5](https://astro.build/) (Static Site Generation for sub-millisecond page loads)
-- **Language**: TypeScript & HTML5
-- **Styling**: Custom CSS3 design tokens (`/src/styles/global.css`) without bloated utility frameworks
-- **Typography**: Google Fonts (`Lora`, `Geist`, `Geist Mono`)
-- **Assets**: Authentic high-resolution logos, refinery photography, and executive portraits stored in `/public/assets/`
-
----
-
-## 🧭 Page Architecture & Routes
-
-| Route | Description |
-| :--- | :--- |
-| `/` | **Homepage** — Hero bento showcase, metrics counter, services grid, roadmap matrix, leadership, and partner ecosystem |
-| `/our-company-overview` (or `/about`) | Corporate vision, mission, founding heritage, and core drivers |
-| `/our-core-values` | The V-R-O-S-K framework: Vision, Resourceful, Optimize, Safety, Knowledgeable |
-| `/our-competence` | The 10 core commercial, trading, and logistics competencies |
-| `/our-business` | Business model, value chain integration, and cost-efficiency |
-| `/our-operation` | Five operational pillars: procurement, storage, partnerships, and market intelligence |
-| `/our-products-services` | Comprehensive catalog across 8 petroleum verticals, gas solutions, and derivatives |
-| `/our-roadmap` | Strategic growth plan: Where We Are (Phase 1) vs Where We Are Going (Phase 2 & 3) |
-| `/management-team` | Complete executive profiles with interactive modal biographies |
-| `/sustainability` | Sustainability overview: HSE, CSR, and environmental governance |
-| `/health-safety-environment` | HSE policy statement, ISO 9001 alignment, UK HSE HS(G) guidelines, zero-incident target |
-| `/community-relations-csr` | Community equity, local content employment, and youth education programs |
-| `/environmental-risks` | Environmental risk mitigation, spill containment, and clean gas adoption |
-| `/krosk-partners-limited` | Capital markets partner profile (inter-dealer fixed income brokerage) |
-| `/zrosk` | Asset management partner profile (SEC-licensed alternative manager, $150M+ AUM) |
-| `/trosk` | Dubai-based global sponsor profile ($200M+ portfolio backing) |
-| `/news-and-insights` | Market intelligence briefing library and articles index |
-| `/the-future-of-sustainable-energy-trends-and-innovations` | Full article: Sustainable energy innovations, solar, wind, and hydrogen |
-| `/the-latest-oil-news-in-nigeria-trends-and-developments` | Full article: Nigerian crude production targets, PIA policies, and refining |
-| `/the-role-of-ai-in-the-oil-and-gas-industry` | Full article: AI exploration, predictive maintenance, and cargo risk modeling |
-| `/contact-us` | Direct inquiry form, floor trading schedule, and Lekki Phase 1 office directory |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js `v18.0.0` or higher
-- npm `v9.0.0` or higher
-
-### Installation
+## Getting started
 
 ```bash
-# Clone the repository
-git clone https://github.com/amazinernest/vroskenergies.git
-
-# Navigate into project directory
-cd vroskenergies
-
-# Install dependencies
 npm install
-
-# Start local development server
-npm run dev
+cp .env.example .env.local   # fill in values (see below)
+npm run dev                  # http://localhost:3000
 ```
 
-Visit `http://localhost:4321` in your browser.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Downloads background films into `public/media` (prebuild) and makes a production build |
+| `npm start` | Serves the production build |
+| `npm run lint` | ESLint (Next.js rules) |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Unit tests (validation, sanitiser, redirects) |
 
-### Production Build
+## Environment variables
 
-```bash
-# Build static site to /dist
-npm run build
+See `.env.example`. Summary:
 
-# Preview production build locally
-npm run preview
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | yes | Canonical URL, sitemap, social previews |
+| `WORDPRESS_API_URL` | yes | WordPress REST endpoint for articles |
+| `REVALIDATE_SECRET` | recommended | Lets WordPress refresh articles instantly |
+| `RESEND_API_KEY`, `MAIL_FROM` | for forms | Email delivery. Without them the forms show an honest “temporarily unavailable” message; they never fake success |
+| `CONTACT_TO_EMAIL` | for forms | Inbox for enquiries (default `info@vroskenergies.com`) |
+| `RESEND_AUDIENCE_ID` | optional | Adds newsletter subscribers to a Resend audience |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | recommended | Cloudflare Turnstile spam protection on the contact form |
+
+## Deployment (Vercel)
+
+1. Every push to a branch other than `main` creates a **preview** deployment.
+2. Add the environment variables in Vercel → *vroskenergies* → Settings → Environment Variables (Preview and Production).
+3. Merging into `main` deploys to production. **Do not merge until the company has approved the preview and the items in `docs/OUTSTANDING.md` are resolved.**
+4. `vercel.json` sets the framework to Next.js (the project was previously configured for Astro).
+5. To go live on `vroskenergies.com`: move WordPress to a subdomain (e.g. `cms.vroskenergies.com`), update `WORDPRESS_API_URL`, then point the domain at Vercel. Legacy URLs are preserved or permanently redirected (`src/content/redirects.ts`).
+
+## Project structure
+
+```
+src/
+  app/                 routes (one folder per page), API routes, sitemap, robots, OG image
+  components/
+    layout/            Header (mega menus), MobileMenu, Footer, Logo
+    home/              Homepage sections (Hero, ServiceExplorer, Impact, …)
+    sections/          Reusable page sections (PageHero, CallToAction, RelatedLinks, templates)
+    media/             VideoBackground / VideoPlayer
+    forms/             ContactForm, NewsletterForm
+    news/              NewsCard
+    motion/            MotionProvider (GSAP)
+    ui/                Button, SectionHeader, Media
+  content/             All business content and media references (edit here)
+  lib/                 WordPress client, sanitiser, validation, SEO helpers, mail
+docs/                  Content editing guide, QA report, outstanding items, screenshots
 ```
 
----
-
-## 🏢 Corporate Headquarters
-
-**Vrosk Energies Limited**  
-6 Tunde Fisayo Street, Off Ayinde Akinmade,  
-Lekki Phase 1, Lagos, Nigeria  
-**Email**: [info@vroskenergies.com](mailto:info@vroskenergies.com)  
-**Website**: [https://vroskenergies.com](https://vroskenergies.com)
+More: [docs/CONTENT-EDITING.md](docs/CONTENT-EDITING.md) · [docs/QA-REPORT.md](docs/QA-REPORT.md) · [docs/OUTSTANDING.md](docs/OUTSTANDING.md)

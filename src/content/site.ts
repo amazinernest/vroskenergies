@@ -27,7 +27,7 @@ export const site = {
 };
 
 export const leadershipQuote = {
-  quote: "The key to delivering sustainable energy solutions is to marry innovation with pragmatism.",
+  quote: "I believe that the key to delivering sustainable energy solutions is to marry innovation with pragmatism.",
   name: "Kehinde Adams",
   role: "Managing Director / Director, Trading",
 };

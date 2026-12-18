@@ -17,7 +17,7 @@ const cards = [
     title: "Our Products",
     text: "A wide range of products and services that help businesses across the oil and gas industry succeed.",
     href: "/our-products-services/",
-    photo: photos.gasCarriers,
+    photo: photos.barrels,
   },
   {
     n: "03",
@@ -56,7 +56,7 @@ export function BusinessCards() {
                 </span>
                 <span className="relative">
                   <span className="block t-h3 text-white">{c.title}</span>
-                  <span className="mt-3 block max-w-[34ch] text-[15px] leading-[1.55] text-white/80">{c.text}</span>
+                  <span className="mt-3 block min-h-[4.65em] max-w-[34ch] text-[15px] leading-[1.55] text-white/80">{c.text}</span>
                 </span>
               </Link>
             </li>

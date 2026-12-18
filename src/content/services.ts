@@ -38,7 +38,7 @@ export const serviceGroups: ServiceGroup[] = [
       },
     ],
     products: ["PMS", "AGO", "Jet fuel", "Naphtha", "Base oils", "Bitumen", "Fuel oils"],
-    photo: photos.portStorage,
+    photo: photos.refineryDay,
     detailPhoto: photos.terminalAerial,
   },
   {

@@ -32,7 +32,7 @@ export const partners: Partner[] = [
     slug: "zrosk",
     name: "Zrosk",
     short: "Alternative investment management",
-    logo: { src: "/brand/zrosk-logo.png", width: 518, height: 366 },
+    logo: { src: "/brand/zrosk-logo.png", width: 374, height: 318 },
     website: "https://www.zrosk.com/",
     highlight: { value: 150, prefix: "$", suffix: "m", label: "approximate assets under management" },
     description: [

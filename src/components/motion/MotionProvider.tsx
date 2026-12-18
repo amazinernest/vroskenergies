@@ -159,27 +159,41 @@ export function MotionProvider() {
 }
 
 function animateIn(els: HTMLElement[], stagger: number) {
+  // Once revealed, an element is marked so the CSS "hidden" state no longer applies, then its inline styles are cleared.
+  const done = (el: HTMLElement) => {
+    el.dataset.revealed = "";
+    el.style.removeProperty("opacity");
+    el.style.removeProperty("transform");
+    el.style.removeProperty("translate");
+    el.style.removeProperty("clip-path");
+  };
   const masks = els.filter((e) => e.dataset.reveal === "mask");
   const rest = els.filter((e) => e.dataset.reveal !== "mask");
   if (rest.length)
-    gsap.to(rest, {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: "expo.out",
-      stagger,
-      delay: Number(rest[0].dataset.revealDelay ?? 0),
-      clearProps: "transform",
-    });
+    gsap.fromTo(
+      rest,
+      { opacity: 0, y: rest[0].dataset.reveal === "fade" ? 0 : 28 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "expo.out",
+        stagger: { each: stagger, onComplete(this: gsap.core.Tween) { done(this.targets()[0] as HTMLElement); } },
+        delay: Number(rest[0].dataset.revealDelay ?? 0),
+      },
+    );
   if (masks.length)
-    gsap.to(masks, {
-      clipPath: "inset(0 0 0% 0 round 12px)",
-      duration: 1.3,
-      ease: "expo.inOut",
-      stagger,
-      delay: Number(masks[0].dataset.revealDelay ?? 0),
-      clearProps: "clipPath",
-    });
+    gsap.fromTo(
+      masks,
+      { clipPath: "inset(0% 0% 100% 0% round 12px)" },
+      {
+        clipPath: "inset(0% 0% 0% 0% round 12px)",
+        duration: 1.3,
+        ease: "expo.inOut",
+        stagger: { each: stagger, onComplete(this: gsap.core.Tween) { done(this.targets()[0] as HTMLElement); } },
+        delay: Number(masks[0].dataset.revealDelay ?? 0),
+      },
+    );
 }
 
 function format(v: number, el: HTMLElement) {
