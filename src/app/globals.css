@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Vrosk Energies design tokens
+   Measured from the reference (Devora Home V1 at 1440px) and adapted to the Vrosk palette:
+   hero 80/80px at −5px tracking · H2 64/70px at −4px · 1280px content · 120px section rhythm
+   12px media radius · 10px button radius · 48px buttons · 88px header · 6px hero inset
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Brand (extracted from the official logo) */
+  --color-brand-green: #35d28f;
+  --color-brand-navy: #031f60;
+  /* Accessible green for text and small UI on light backgrounds (4.6:1 on white) */
+  --color-green-deep: #0b8053;
+  /* Neutrals */
+  --color-ink: #06142b;
+  --color-navy: #0a1d3a;
+  --color-navy-2: #11284b;
+  --color-charcoal: #1b2230;
+  --color-slate: #586377;
+  --color-mist: #e4e7ec;
+  --color-linen: #f4f2ee;
+  --color-paper: #fafaf8;
+
+  --radius-media: 12px;
+  --radius-button: 10px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --header-h: 88px;
+  --gutter: 20px;
+  --container: 1280px;
+  --section-y: clamp(80px, 8.4vw, 120px);
+  --hero-inset: 6px;
+  --dur-micro: 200ms;
+  --dur-base: 450ms;
+  --dur-major: 900ms;
+}
+
+@media (max-width: 991px) {
+  :root { --header-h: 72px; }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-brand-green); color: var(--color-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+@utility container-x {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+@utility t-display {
+  font-size: clamp(2.6rem, 0.55rem + 5.1vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.0625em;
+  font-weight: 400;
+}
+@utility t-h1 {
+  font-size: clamp(2.5rem, 0.9rem + 4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+}
+@utility t-h2 {
+  font-size: clamp(2.25rem, 0.8rem + 3.4vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.0625em;
+  font-weight: 400;
+}
+@utility t-statement {
+  font-size: clamp(1.5rem, 0.95rem + 1.6vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility t-h3 {
+  font-size: clamp(1.5rem, 1.15rem + 0.9vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+@utility t-h4 {
+  font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+@utility t-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+@utility t-body {
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.125rem);
+  line-height: 1.6;
+}
+
+/* Long-form content (articles, legal) */
+.prose-vrosk { font-size: 1.125rem; line-height: 1.75; color: #283247; }
+.prose-vrosk > * + * { margin-top: 1.25em; }
+.prose-vrosk h2 { font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem); line-height: 1.2; letter-spacing: -0.04em; color: var(--color-ink); margin-top: 2em; }
+.prose-vrosk h3 { font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.03em; color: var(--color-ink); margin-top: 1.75em; }
+.prose-vrosk a { color: var(--color-green-deep); text-decoration: underline; text-underline-offset: 3px; }
+.prose-vrosk ul, .prose-vrosk ol { padding-left: 1.25em; }
+.prose-vrosk ul { list-style: disc; }
+.prose-vrosk ol { list-style: decimal; }
+.prose-vrosk li + li { margin-top: 0.4em; }
+.prose-vrosk blockquote { border-left: 2px solid var(--color-brand-green); padding-left: 1.25em; color: var(--color-ink); }
+.prose-vrosk img { border-radius: var(--radius-media); }
+
+/* ── Motion ─────────────────────────────────────────────── */
+/* Elements marked for reveal start hidden only once JS has confirmed motion is allowed. */
+.js-motion [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+.js-motion [data-reveal="fade"] { transform: none; }
+.js-motion [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0 round var(--radius-media)); }
+
+.img-zoom img { transition: transform 1.1s var(--ease-out-expo); }
+.group:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.045); }
+
+@keyframes panel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.page-transition { animation: page-in 500ms var(--ease-out-quart) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
