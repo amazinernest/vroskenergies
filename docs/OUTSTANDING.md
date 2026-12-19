@@ -9,7 +9,7 @@
 
 ## Content to confirm with Vrosk Energies
 
-- [ ] **Phone number.** The current site lists `631-696-7601` (a US-style number). Confirm or replace in `src/content/site.ts`.
+- [x] **Phone number.** Updated to 0813 667 3174 (confirmed December 2026).
 - [ ] **Social media links.** The current site shows Facebook, Twitter and LinkedIn icons without working links, so none are published. Supply URLs.
 - [ ] **Management portraits.** None exist on the current site. The previous repository’s “team” images were stock photos and have been removed. Supply approved portraits.
 - [ ] **Name spellings.** “Adeleke Alex-Adedipe” (site also says “Adekele”) and “Anthony Ogbebor” (site also says “Ogbedor”).

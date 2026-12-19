@@ -7,8 +7,8 @@ export const site = {
     "Vrosk Energies is a Lagos-based energy company working across the oil and gas value chain: petroleum product trading, sourcing, storage and distribution, gas sales and marine deliveries.",
   tagline: "Powering Africa’s energy future.",
   email: "info@vroskenergies.com",
-  // As listed on the current Contact page. Please confirm before launch (see docs/OUTSTANDING.md).
-  phone: "631-696-7601",
+  phone: "0813 667 3174",
+  phoneHref: "tel:+2348136673174",
   address: {
     lines: ["6 Tunde Fisayo, off Ayinde Akinmade", "Lekki Phase 1, Lagos, Nigeria"],
     street: "6 Tunde Fisayo, off Ayinde Akinmade",

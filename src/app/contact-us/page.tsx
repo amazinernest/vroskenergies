@@ -58,7 +58,7 @@ export default function ContactPage() {
                   <Phone size={20} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 shrink-0 text-green-deep" />
                   <div>
                     <p className="text-[14px] text-slate">Call us</p>
-                    <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="mt-1 block text-[17px] text-ink underline-offset-4 hover:underline">
+                    <a href={site.phoneHref} className="mt-1 block text-[17px] text-ink underline-offset-4 hover:underline">
                       {site.phone}
                     </a>
                   </div>
