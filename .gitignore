@@ -11,3 +11,4 @@ next-env.d.ts
 .vercel
 # media downloaded at build time by scripts/fetch-media.mjs
 public/media/
+dist/

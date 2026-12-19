@@ -69,3 +69,7 @@ docs/                  Content editing guide, QA report, outstanding items, scre
 ```
 
 More: [docs/CONTENT-EDITING.md](docs/CONTENT-EDITING.md) · [docs/QA-REPORT.md](docs/QA-REPORT.md) · [docs/OUTSTANDING.md](docs/OUTSTANDING.md)
+
+## Hosting on cPanel (static version)
+
+`bash scripts/build-static.sh` produces `dist/vrosk-energies-website.zip`: a fully static copy of the site (HTML, CSS, JS) plus PHP scripts in `api/` that send the contact and newsletter forms with your hosting’s mail. Extract it into `public_html`. Redirects, the 404 page and caching are handled by the included `.htaccess`. News articles are baked in at build time, so rebuild and re-upload after publishing new articles in WordPress.
