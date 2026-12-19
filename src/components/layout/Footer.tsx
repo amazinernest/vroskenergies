@@ -80,15 +80,29 @@ export function Footer() {
           <p>
             © <CurrentYear /> {site.name}. All rights reserved.
           </p>
-          <ul className="flex gap-6">
-            {footerNav.legal.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-white">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+            <ul className="flex gap-6">
+              {footerNav.legal.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Designed and developed by{" "}
+              <a
+                href="https://www.e65web.com.ng/"
+                target="_blank"
+                rel="noopener"
+                className="text-white underline-offset-4 transition-colors hover:text-brand-green hover:underline"
+              >
+                E65Web
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
