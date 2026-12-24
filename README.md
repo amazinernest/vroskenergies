@@ -1,6 +1,12 @@
-# Vrosk Energies — website
+# Vrosk Energies
 
-Corporate website for **Vrosk Energies** (Lagos, Nigeria), rebuilt in December 2026 with a premium, cinematic design system modelled on the composition, typography and motion of the Devora Home V1 reference, adapted to the Vrosk brand.
+Corporate website for a Lagos oil and gas company. Designed and developed by [E65web Studio](https://www.e65web.com.ng/).
+
+**[Visit the live site](https://vroskenergies.com/)** | **[Read the case study](https://www.e65web.com.ng/work/vrosk-energies/)**
+
+[![Vrosk Energies](https://raw.githubusercontent.com/amazinernest/e65web-studio/main/assets/work/vrosk-1.webp)](https://vroskenergies.com/)
+
+Corporate website for **Vrosk Energies** (Lagos, Nigeria), rebuilt in December 2026 with film led pages, tabbed service lines and a headless news section.
 
 - **Framework:** Next.js 15 (App Router) · React 19 · TypeScript
 - **Styling:** Tailwind CSS v4 with design tokens in `src/app/globals.css`
